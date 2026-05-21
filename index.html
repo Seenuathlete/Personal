@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seenivasan S — Cyber Security & AI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #0a0a0f; color: #e8e6f0; line-height: 1.7; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+    .nav-logo { font-family: 'DM Mono', monospace; font-size: 15px; color: #a78bfa; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 13px; color: #888; text-decoration: none; cursor: pointer; transition: color 0.2s; letter-spacing: 0.03em; }
+    .nav-links a:hover, .nav-links a.active { color: #e8e6f0; }
+
+    /* HERO */
+    .hero { min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -60%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 11px; padding: 5px 14px; border-radius: 20px; border: 0.5px solid rgba(167,139,250,0.4); color: #a78bfa; background: rgba(167,139,250,0.08); margin-bottom: 1.5rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .hero h1 span { color: #a78bfa; }
+    .hero p { font-size: 16px; color: #888; max-width: 520px; margin: 0 auto 2rem; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { padding: 11px 28px; border-radius: 8px; background: #a78bfa; color: #0a0a0f; font-size: 14px; font-weight: 500; border: none; cursor: pointer; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary { padding: 11px 28px; border-radius: 8px; background: transparent; color: #e8e6f0; font-size: 14px; font-weight: 500; border: 0.5px solid rgba(255,255,255,0.2); cursor: pointer; transition: border-color 0.2s; font-family: 'DM Sans', sans-serif; }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2.5rem; max-width: 900px; margin: 0 auto; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .section-title { font-size: 28px; font-weight: 500; color: #e8e6f0; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .section-sub { font-size: 14px; color: #666; margin-bottom: 2.5rem; }
+    .divider { width: 100%; height: 0.5px; background: rgba(255,255,255,0.07); margin: 0 auto; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 18px; color: #a78bfa; margin-bottom: 1.25rem; }
+    .about-text p { font-size: 15px; color: #999; line-height: 1.8; margin-bottom: 1rem; }
+    .info-card { background: rgba(255,255,255,0.03); border-radius: 12px; padding: 1.25rem; border: 0.5px solid rgba(255,255,255,0.08); }
+    .info-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 0.5px solid rgba(255,255,255,0.06); font-size: 13px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: #555; width: 72px; flex-shrink: 0; font-size: 12px; font-family: 'DM Mono', monospace; }
+    .info-val { color: #ccc; }
+    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 6px; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .skill-card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: rgba(167,139,250,0.3); }
+    .skill-card-title { font-size: 12px; font-weight: 500; color: #a78bfa; margin-bottom: 14px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .skill-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .skill-name { font-size: 13px; color: #999; }
+    .skill-bar-bg { width: 72px; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    .skill-bar { height: 100%; border-radius: 2px; background: #a78bfa; width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .project-card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+    .project-card:hover { border-color: rgba(167,139,250,0.35); transform: translateY(-3px); }
+    .project-tag { font-size: 10px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid rgba(167,139,250,0.3); color: #a78bfa; display: inline-block; margin-bottom: 12px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(167,139,250,0.07); }
+    .project-title { font-size: 15px; font-weight: 500; color: #e8e6f0; margin-bottom: 8px; }
+    .project-desc { font-size: 13px; color: #777; line-height: 1.7; margin-bottom: 14px; }
+    .project-footer { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tech-pill { font-size: 11px; padding: 3px 8px; border-radius: 20px; border: 0.5px solid rgba(255,255,255,0.1); color: #666; font-family: 'DM Mono', monospace; }
+
+    /* ACHIEVEMENTS */
+    .achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+    .ach-card { background: rgba(255,255,255,0.03); border-radius: 10px; border: 0.5px solid rgba(255,255,255,0.07); padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+    .ach-icon { font-size: 18px; color: #a78bfa; flex-shrink: 0; margin-top: 2px; }
+    .ach-text { font-size: 13px; color: #888; line-height: 1.6; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 12px; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 11px 14px; font-size: 14px; border-radius: 8px; border: 0.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #e8e6f0; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: rgba(167,139,250,0.5); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link-card { display: flex; align-items: center; gap: 14px; padding: 1rem 1.25rem; background: rgba(255,255,255,0.03); border-radius: 10px; border: 0.5px solid rgba(255,255,255,0.08); font-size: 14px; color: #e8e6f0; text-decoration: none; transition: border-color 0.2s; }
+    .contact-link-card:hover { border-color: rgba(167,139,250,0.3); }
+    .contact-link-card .link-icon { font-size: 20px; color: #a78bfa; }
+    .link-sub { font-size: 12px; color: #555; font-family: 'DM Mono', monospace; margin-top: 2px; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; font-size: 12px; color: #444; font-family: 'DM Mono', monospace; border-top: 0.5px solid rgba(255,255,255,0.06); }
+
+    /* REVEAL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">seenivasan.dev</span>
+  <div class="nav-links">
+    <a id="nav-about" onclick="smoothTo('about')">About</a>
+    <a id="nav-skills" onclick="smoothTo('skills')">Skills</a>
+    <a id="nav-projects" onclick="smoothTo('projects')">Projects</a>
+    <a id="nav-contact" onclick="smoothTo('contact')">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero reveal">
+  <span class="hero-badge">⚡ Cyber Security &amp; AI Enthusiast</span>
+  <h1>Hi, I'm <span>Seenivasan S</span></h1>
+  <p>Computer Science graduate with 2+ years in IT recruitment, transitioning into technical roles. Passionate about Cyber Security, AI-driven systems, and building real-world solutions.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="smoothTo('projects')">View Projects</button>
+    <button class="btn-secondary" onclick="smoothTo('contact')">Get in Touch</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">Who I am</div>
+  <div class="section-title reveal">About me</div>
+  <div class="section-sub reveal">Background &amp; profile</div>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-1">
+      <div class="avatar">SS</div>
+      <p>I hold an M.Sc. in Computer Science and am currently pursuing a PG Diploma in Cyber Security and Digital Forensics at Rashtriya Raksha University, Puducherry.</p>
+      <p>With 2+ years of experience as a US IT Recruiter at Patton Labs Inc., I bring strong communication, technical understanding, and a fast-learning mindset. I'm actively transitioning into technical roles in Cyber Security and AI/ML.</p>
+      <p>My research includes an AI-driven face attendance recognition system using YOLOv3 and CNN — combining computer vision with practical, real-world applications.</p>
+    </div>
+    <div class="info-card reveal reveal-delay-2">
+      <div class="info-row"><span class="info-label">Location</span><span class="info-val">Puducherry, India</span></div>
+      <div class="info-row"><span class="info-label">Role</span><span class="info-val">IT Recruiter → Tech Transition</span></div>
+      <div class="info-row"><span class="info-label">Education</span><span class="info-val">M.Sc. CS + PGD Cyber Security</span></div>
+      <div class="info-row"><span class="info-label">Stack</span><span class="info-val">Python, Linux, Cyber Tools</span></div>
+      <div class="info-row"><span class="info-label">Sport</span><span class="info-val">State-level Athlete (Gold)</span></div>
+      <div class="info-row"><span class="info-label">Status</span><span class="info-val"><span class="status-dot"></span>Open to opportunities</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">What I know</div>
+  <div class="section-title reveal">Skills</div>
+  <div class="section-sub reveal">Technologies and tools I work with</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-card-title">Cyber Security</div>
+      <div class="skill-item"><span class="skill-name">Vulnerability Assessment</span><div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div></div>
+      <div class="skill-item"><span class="skill-name">OWASP Top 10</span><div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Wireshark / Nmap</span><div class="skill-bar-bg"><div class="skill-bar" data-width="72"></div></div></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-card-title">AI / ML</div>
+      <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div></div>
+      <div class="skill-item"><span class="skill-name">OpenCV / CNN</span><div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div></div>
+      <div class="skill-item"><span class="skill-name">YOLOv3</span><div class="skill-bar-bg"><div class="skill-bar" data-width="70"></div></div></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-card-title">Programming</div>
+      <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div></div>
+      <div class="skill-item"><span class="skill-name">PHP / Django</span><div class="skill-bar-bg"><div class="skill-bar" data-width="70"></div></div></div>
+      <div class="skill-item"><span class="skill-name">HTML / CSS / JS</span><div class="skill-bar-bg"><div class="skill-bar" data-width="78"></div></div></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-card-title">Tools &amp; DB</div>
+      <div class="skill-item"><span class="skill-name">MySQL / MongoDB</span><div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Linux / Shell</span><div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Autopsy / Volatility</span><div class="skill-bar-bg"><div class="skill-bar" data-width="68"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">What I've built</div>
+  <div class="section-title reveal">Projects &amp; Research</div>
+  <div class="section-sub reveal">Academic and personal work</div>
+  <div class="projects-grid">
+    <div class="project-card reveal reveal-delay-1">
+      <span class="project-tag">AI Research</span>
+      <div class="project-title">AI-Driven Face Attendance Recognition</div>
+      <div class="project-desc">Real-time multi-face detection and attendance system using YOLOv3 and CNN. Automated attendance recording with database integration for secure, scalable management.</div>
+      <div class="project-footer">
+        <span class="tech-pill">Python</span><span class="tech-pill">YOLOv3</span><span class="tech-pill">CNN</span><span class="tech-pill">OpenCV</span><span class="tech-pill">MySQL</span>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <span class="project-tag">Web App</span>
+      <div class="project-title">Event Organizer (KMCPGS)</div>
+      <div class="project-desc">Full-stack event management web application for the college. Handles event listings, registrations, and admin management.</div>
+      <div class="project-footer">
+        <span class="tech-pill">Python</span><span class="tech-pill">Django</span><span class="tech-pill">HTML5</span><span class="tech-pill">MySQL</span>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-3">
+      <span class="project-tag">Web App</span>
+      <div class="project-title">Transfer Certificate Generator</div>
+      <div class="project-desc">TC form generator that automates certificate creation with dynamic form inputs and PDF output for academic institutions.</div>
+      <div class="project-footer">
+        <span class="tech-pill">PHP</span><span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">MySQL</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <div class="section-sub reveal">Achievements</div>
+    <div class="achievements">
+      <div class="ach-card reveal reveal-delay-1"><span class="ach-icon">🥇</span><div class="ach-text">State Level Athletics Championship — Gold Medal (2017–2019)</div></div>
+      <div class="ach-card reveal reveal-delay-2"><span class="ach-icon">🏃</span><div class="ach-text">National / All India Athletics Championship — Participation (2022, 2023)</div></div>
+      <div class="ach-card reveal reveal-delay-3"><span class="ach-icon">📜</span><div class="ach-text">Junior Type Writing — Distinction</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Say hello</div>
+  <div class="section-title reveal">Contact</div>
+  <div class="section-sub reveal">Let's connect</div>
+  <div class="contact-grid">
+    <div class="contact-form reveal reveal-delay-1">
+      <input type="text" placeholder="Your name" />
+      <input type="email" placeholder="Your email" />
+      <textarea placeholder="Your message..."></textarea>
+      <button class="btn-primary" style="align-self:flex-start">Send message</button>
+    </div>
+    <div class="contact-links reveal reveal-delay-2">
+      <a class="contact-link-card" href="https://www.linkedin.com/in/seenu161102/" target="_blank">
+        <span class="link-icon">💼</span>
+        <div><div style="font-weight:500">LinkedIn</div><div class="link-sub">linkedin.com/in/seenu161102</div></div>
+      </a>
+      <a class="contact-link-card" href="mailto:seenuathlete1102@gmail.com">
+        <span class="link-icon">✉️</span>
+        <div><div style="font-weight:500">Email</div><div class="link-sub">seenuathlete1102@gmail.com</div></div>
+      </a>
+      <a class="contact-link-card" href="tel:+919080905452">
+        <span class="link-icon">📞</span>
+        <div><div style="font-weight:500">Phone</div><div class="link-sub">+91 9080905452</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Seenivasan S — Built with passion in Puducherry, India
+</footer>
+
+<script>
+  function smoothTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.skill-bar[data-width]').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const sections = ['about','skills','projects','contact'];
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sections.forEach(s => document.getElementById('nav-'+s)?.classList.remove('active'));
+        document.getElementById('nav-' + entry.target.id)?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => { const el = document.getElementById(s); if (el) navObs.observe(el); });
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add('visible');
+      el.querySelectorAll('.skill-bar[data-width]').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+    }
+  });
+</script>
+</body>
+</html>
